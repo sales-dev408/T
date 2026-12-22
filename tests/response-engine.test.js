@@ -44,3 +44,15 @@ test("does not treat meter inside perimeter as a swimming unit", () => {
   assert.match(response, /Proof:/);
   assert.doesNotMatch(response, /THOMAS SPECIAL DISTANCE SET/);
 });
+
+test("recognizes swimmer and plural pool terminology", () => {
+  const response = generateThomasResponse("how should a swimmer handle breathing in crowded pools", fixedRandom);
+
+  assert.match(response, /TECHNIQUE VERDICT/);
+});
+
+test("recognizes compact IM notation", () => {
+  const response = generateThomasResponse("write a 200IM practice", fixedRandom);
+
+  assert.match(response, /Main set/i);
+});
