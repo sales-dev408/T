@@ -56,3 +56,10 @@ test("recognizes compact IM notation", () => {
 
   assert.match(response, /Main set/i);
 });
+
+test("does not treat football pools as swimming pools", () => {
+  const response = generateThomasResponse("explain the math behind football pools", fixedRandom);
+
+  assert.match(response, /Proof:/);
+  assert.doesNotMatch(response, /Main set/i);
+});
