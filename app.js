@@ -103,8 +103,11 @@ function addTypingIndicator() {
   return article;
 }
 
-/** @param {string} prompt */
-function askThomas(prompt) {
+/**
+ * @param {string} prompt
+ * @param {boolean} clearComposer
+ */
+function askThomas(prompt, clearComposer = true) {
   const cleanPrompt = prompt.trim();
 
   if (!cleanPrompt) {
@@ -112,7 +115,9 @@ function askThomas(prompt) {
   }
 
   addMessage(cleanPrompt, "user");
-  promptInput.value = "";
+  if (clearComposer) {
+    promptInput.value = "";
+  }
   promptInput.focus();
 
   const typing = addTypingIndicator();
@@ -133,5 +138,5 @@ composer.addEventListener("submit", (event) => {
 });
 
 quickPrompts.forEach((button) => {
-  button.addEventListener("click", () => askThomas(button.dataset.prompt || ""));
+  button.addEventListener("click", () => askThomas(button.dataset.prompt || "", false));
 });
