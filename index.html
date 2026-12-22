@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ThomasGPT: a festive, completely fake AI gift specializing in math confidence and distance swimming nonsense."
+    />
+    <title>ThomasGPT | Holiday Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+    <div class="lights" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="gift-overlay" id="giftOverlay">
+      <div class="gift-copy">
+        <p class="eyebrow">A suspiciously intelligent holiday gift</p>
+        <h1>ThomasGPT</h1>
+        <p>Click the present. It definitely contains advanced mathematics and chlorine-powered wisdom.</p>
+      </div>
+      <button class="gift" id="giftButton" aria-label="Open your ThomasGPT gift">
+        <span class="gift-lid"></span>
+        <span class="gift-box"></span>
+        <span class="gift-ribbon-vertical"></span>
+        <span class="gift-ribbon-horizontal"></span>
+        <span class="gift-bow left"></span>
+        <span class="gift-bow right"></span>
+      </button>
+      <p class="click-hint">click to unwrap</p>
+    </div>
+
+    <main class="app-shell" id="appShell" aria-live="polite">
+      <section class="hero panel">
+        <div class="hero-badge">Holiday Edition</div>
+        <div>
+          <h2>ThomasGPT</h2>
+          <p>
+            100% front end, 0% actual artificial intelligence, and 200% confidence in math proofs and long-distance swim sets.
+          </p>
+        </div>
+        <div class="ornament" aria-hidden="true">T</div>
+      </section>
+
+      <section class="chat panel" aria-label="ThomasGPT chat">
+        <div class="chat-header">
+          <div>
+            <span class="status-dot"></span>
+            Online because there is no server
+          </div>
+          <span>Est. pace: festive</span>
+        </div>
+
+        <div class="messages" id="messages">
+          <article class="message thomas">
+            <div class="avatar">T</div>
+            <div class="bubble">
+              Hello Thomas. I am ThomasGPT, a gift-wrapped oracle of mathematical certainty and aerobic suffering. Ask me for a proof, a swim set, or a suspiciously confident answer.
+            </div>
+          </article>
+        </div>
+
+        <div class="quick-prompts" aria-label="Preset prompts">
+          <button data-prompt="Give me a long distance swim set">Long swim set</button>
+          <button data-prompt="Prove that I am fast using math">Prove I'm fast</button>
+          <button data-prompt="Explain the mathematics of taper">Taper math</button>
+          <button data-prompt="Make a holiday math swimming challenge">Holiday challenge</button>
+        </div>
+
+        <form class="composer" id="composer">
+          <label class="sr-only" for="promptInput">Ask ThomasGPT</label>
+          <input
+            id="promptInput"
+            autocomplete="off"
+            placeholder="Ask for math, swimming, or mathematical swimming..."
+          />
+          <button type="submit">Ask</button>
+        </form>
+      </section>
+
+      <aside class="panel facts">
+        <h3>Certified capabilities</h3>
+        <ul>
+          <li>Invents proofs with excessive confidence</li>
+          <li>Writes distance sets no one asked for</li>
+          <li>Converts holiday spirit into yardage</li>
+          <li>Never hallucinates because it was never intelligent</li>
+        </ul>
+      </aside>
+    </main>
+
+    <template id="confettiTemplate">
+      <span class="confetti-piece"></span>
+    </template>
+
+    <script src="response-engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

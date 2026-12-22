@@ -1,0 +1,39 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { generateThomasResponse } = require("../response-engine.js");
+
+const fixedRandom = () => 0;
+
+test("returns a math proof for mathematical prompts", () => {
+  const response = generateThomasResponse("prove I am fast using math", fixedRandom);
+
+  assert.match(response, /Theorem|Lemma|Corollary/);
+  assert.match(response, /proof/i);
+});
+
+test("returns a long distance set for swim prompts", () => {
+  const response = generateThomasResponse("give me a long distance swim set", fixedRandom);
+
+  assert.match(response, /Main set/i);
+  assert.match(response, /Cooldown/i);
+  assert.match(response, /yards/i);
+});
+
+test("combines math and swimming when both are requested", () => {
+  const response = generateThomasResponse("use mathematics to make a swim workout", fixedRandom);
+
+  assert.match(response, /Proof by induction/);
+  assert.match(response, /THOMAS SPECIAL DISTANCE SET/);
+});
+
+test("returns holiday challenge for festive swimming prompts", () => {
+  const response = generateThomasResponse("make a holiday swimming challenge", fixedRandom);
+
+  assert.match(response, /TWELVE SPLASHES|PEPPERMINT/);
+});
+
+test("handles blank input without pretending to be a real model", () => {
+  const response = generateThomasResponse("   ", fixedRandom);
+
+  assert.match(response, /empty set/i);
+});
