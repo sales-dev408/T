@@ -16,6 +16,7 @@ function requiredElement(id, type) {
 
 const giftOverlay = requiredElement("giftOverlay", HTMLElement);
 const giftButton = requiredElement("giftButton", HTMLButtonElement);
+const appShell = requiredElement("appShell", HTMLElement);
 const messages = requiredElement("messages", HTMLElement);
 const composer = requiredElement("composer", HTMLFormElement);
 const promptInput = requiredElement("promptInput", HTMLInputElement);
@@ -37,6 +38,7 @@ function openGift() {
 
   window.setTimeout(() => {
     document.body.classList.add("gift-open");
+    appShell.removeAttribute("inert");
     giftOverlay.classList.add("opened");
     promptInput.focus({ preventScroll: true });
   }, 950);
