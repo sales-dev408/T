@@ -24,6 +24,6 @@ module.exports = [
     },
   },
   {
-    ignores: ["node_modules/", ".wrangler/"],
+    ignores: ["node_modules/", ".wrangler/", "dist/"],
   },
 ];
