@@ -198,7 +198,7 @@ Cooldown: 200 easy while deriving the eigenvalues of the lane rope.`,
       return "You asked nothing. Bold strategy. The empty set is still a set, but it will not make you faster.";
     }
 
-    const mentionsSwim = /(swim|pool|freestyle|butterfly|backstroke|breaststroke|im\b|set|yard|meter|lap|kick|pull|taper|coach|interval)/.test(prompt);
+    const mentionsSwim = /\b(?:swim(?:s|ming)?|pool|freestyle|butterfly|backstroke|breaststroke|im|sets?|yards?|yardage|meters?|laps?|kick(?:ing|board)?|pull|taper|coach|intervals?)\b/.test(prompt);
     const mentionsMath = /(math|proof|prove|theorem|equation|calculate|number|pi\b|integral|algebra|geometry|derivative|matrix|logic|lemma)/.test(prompt);
     const mentionsHoliday = /(holiday|christmas|santa|elf|elves|reindeer|peppermint|gift|present|snow|festive)/.test(prompt);
     const mentionsTechnique = /(technique|form|stroke|streamline|breath|turn|catch|drag)/.test(prompt);

@@ -37,3 +37,10 @@ test("handles blank input without pretending to be a real model", () => {
 
   assert.match(response, /empty set/i);
 });
+
+test("does not treat meter inside perimeter as a swimming unit", () => {
+  const response = generateThomasResponse("calculate the perimeter of a triangle", fixedRandom);
+
+  assert.match(response, /Proof:/);
+  assert.doesNotMatch(response, /THOMAS SPECIAL DISTANCE SET/);
+});
