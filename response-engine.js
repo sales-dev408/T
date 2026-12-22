@@ -198,8 +198,11 @@ Cooldown: 200 easy while deriving the eigenvalues of the lane rope.`,
       return "You asked nothing. Bold strategy. The empty set is still a set, but it will not make you faster.";
     }
 
-    const promptWithoutBettingPools = prompt.replace(/\b(?:football|betting|office)\s+pools?\b/g, "");
-    const mentionsSwim = /\b(?:swim(?:s|ming|mer|mers)?|pools?|freestyle|butterfly|backstroke|breaststroke|im|\d+im|sets?|yards?|yardage|meters?|laps?|kick(?:ing|board)?|pull|taper|coach|intervals?)\b/.test(promptWithoutBettingPools);
+    const strongSwimPattern = /\b(?:swim(?:s|ming|mer|mers)?|freestyle|butterfly|backstroke|breaststroke|im|\d+im|underwater|kickboard|chlorine)\b/;
+    const contextualSwimPattern = /\b(?:pools?|sets?|yards?|yardage|meters?|laps?|kick(?:ing)?|pull|taper|coach|intervals?)\b/;
+    const bettingPoolPattern = /\b(?:football|betting|office)\s+pools?\b/;
+    const mentionsStrongSwim = strongSwimPattern.test(prompt);
+    const mentionsSwim = (mentionsStrongSwim || contextualSwimPattern.test(prompt)) && (!bettingPoolPattern.test(prompt) || mentionsStrongSwim);
     const mentionsMath = /(math|proof|prove|theorem|equation|calculate|number|pi\b|integral|algebra|geometry|derivative|matrix|logic|lemma)/.test(prompt);
     const mentionsHoliday = /(holiday|christmas|santa|elf|elves|reindeer|peppermint|gift|present|snow|festive)/.test(prompt);
     const mentionsTechnique = /(technique|form|stroke|streamline|breath|turn|catch|drag)/.test(prompt);

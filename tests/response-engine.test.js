@@ -63,3 +63,9 @@ test("does not treat football pools as swimming pools", () => {
   assert.match(response, /Proof:/);
   assert.doesNotMatch(response, /Main set/i);
 });
+
+test("keeps aquatic context in an office pool prompt", () => {
+  const response = generateThomasResponse("how should I handle breathing underwater in an office pool", fixedRandom);
+
+  assert.match(response, /TECHNIQUE VERDICT/);
+});
