@@ -82,7 +82,13 @@ function addMessage(text, author) {
 
   article.append(avatar, bubble);
   messages.append(article);
-  messages.scrollTop = messages.scrollHeight;
+
+  if (bubble.offsetHeight > messages.clientHeight - 80) {
+    messages.scrollTop = Math.max(0, article.offsetTop - 8);
+  } else {
+    messages.scrollTop = messages.scrollHeight;
+  }
+
   return bubble;
 }
 
